@@ -1,0 +1,28 @@
+{
+  "name": "eletronica-digital-os",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistema Completo de Gerenciamento de Ordens de Serviço para Assistência Técnica de Eletrônicos",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "node server/index.js",
+    "client": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "jspdf": "^3.0.1",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "vite": "^6.3.5"
+  }
+}

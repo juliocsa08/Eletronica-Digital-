@@ -1,0 +1,125 @@
+/* Printable OS Sheet Preview & Print Media */
+.print-sheet-wrapper {
+  background: #fff;
+  color: #0f172a;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.print-doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #0f172a;
+  margin-bottom: 16px;
+}
+
+.print-company-block {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.print-company-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.print-os-badge-box {
+  text-align: right;
+  padding: 10px 14px;
+  border: 1.5px solid #0f172a;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.print-os-badge-box .os-num {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.print-section {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.print-section-title {
+  background: #f1f5f9;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.print-section-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+  padding: 10px 12px;
+}
+
+.print-section-full {
+  padding: 10px 12px;
+}
+
+.print-values-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f8fafc;
+}
+
+.print-signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 34px;
+  padding-top: 12px;
+}
+
+.print-sig-line {
+  border-top: 1px solid #0f172a;
+  padding-top: 6px;
+  text-align: center;
+  font-size: 11.5px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-os-document,
+  #printable-os-document * {
+    visibility: visible;
+  }
+
+  #printable-os-document {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
