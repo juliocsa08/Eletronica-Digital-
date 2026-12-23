@@ -1,0 +1,30 @@
+# Visual Studio / IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET Build outputs
+backend-dotnet/bin/
+backend-dotnet/obj/
+[Bb]in/
+[Oo]bj/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Segredos e variáveis de ambiente (NUNCA commitar!)
+.env
+.env.*
+.lgpd-key
+backend-dotnet/.lgpd-key
+server/.lgpd-key
+
+# Bancos locais SQLite / logs
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log

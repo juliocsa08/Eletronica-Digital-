@@ -38,6 +38,18 @@ async function request(path, options = {}) {
 }
 
 export const api = {
+  // Público (acompanhamento do cliente via WhatsApp)
+  getPublicTracking: async (token) => {
+    const response = await fetch(`/api/public/tracking/${encodeURIComponent(token)}`);
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const err = new Error(data.error || 'Não foi possível carregar o acompanhamento.');
+      err.status = response.status;
+      throw err;
+    }
+    return data;
+  },
+
   // Auth
   login: (username, password) =>
     request('/auth/login', {

@@ -1,0 +1,11 @@
+# Troque pelo seu domínio real apontando o DNS (registro A) para o IP do servidor.
+# O Caddy gera e renova o certificado HTTPS (Let's Encrypt) automaticamente.
+{$APP_DOMAIN:os.seudominio.com.br} {
+    encode gzip zstd
+
+    reverse_proxy api:8080 {
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-For {remote_host}
+        header_up Host {host}
+    }
+}

@@ -5,12 +5,12 @@
   "type": "module",
   "description": "Sistema Completo de Gerenciamento de Ordens de Serviço para Assistência Técnica de Eletrônicos",
   "scripts": {
-    "dev": "concurrently \"npm run server\" \"npm run client\"",
-    "server": "node server/index.js",
+    "dev": "npm run build && npm run server",
+    "server": "dotnet run --project backend-dotnet/EletronicaDigital.Api.csproj --launch-profile EletronicaDigital.Api",
     "client": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "start": "node server/index.js"
+    "start": "dotnet run --project backend-dotnet/EletronicaDigital.Api.csproj --launch-profile EletronicaDigital.Api"
   },
   "dependencies": {
     "cors": "^2.8.5",

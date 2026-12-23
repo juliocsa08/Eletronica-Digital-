@@ -2,12 +2,15 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowLeft,
   Clock,
+  Copy,
   Cpu,
   CreditCard,
   Edit3,
+  ExternalLink,
   FileDown,
   History,
   Loader2,
+  MessageCircle,
   MessageSquarePlus,
   Printer,
   Save,
@@ -204,6 +207,53 @@ export default function DetalhesOsScreen({
     );
   }
 
+  const trackingUrl = order?.public_token
+    ? `${window.location.origin}/acompanhar/${order.public_token}`
+    : '';
+
+  const buildWhatsappTrackingUrl = () => {
+    if (!trackingUrl || !order) return '';
+    const digits = String(order.customer?.phone || '').replace(/\D/g, '');
+    if (!digits) return '';
+    const waPhone = digits.length <= 11 && !digits.startsWith('55') ? `55${digits}` : digits;
+    const firstName = String(order.customer?.name || 'cliente').trim().split(/\s+/)[0];
+    const companyName = settings?.company_name || 'Eletrônica Digital';
+    const deviceLabel = [order.device?.brand, order.device?.model].filter(Boolean).join(' ');
+    const message =
+      `Olá, ${firstName}!\n\n` +
+      `Acompanhe o status da sua Ordem de Serviço *${order.os_number}*` +
+      (deviceLabel ? ` (${deviceLabel})` : '') +
+      ` na *${companyName}*:\n\n` +
+      `Status atual: *${order.status}*\n` +
+      `${trackingUrl}`;
+    return `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`;
+  };
+
+  const handleCopyTrackingLink = async () => {
+    if (!trackingUrl) return;
+    try {
+      await navigator.clipboard.writeText(trackingUrl);
+      notify('success', 'Link de acompanhamento copiado!');
+    } catch {
+      const input = document.createElement('input');
+      input.value = trackingUrl;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      notify('success', 'Link de acompanhamento copiado!');
+    }
+  };
+
+  const handleSendWhatsapp = () => {
+    const url = buildWhatsappTrackingUrl();
+    if (!url) {
+      notify('error', 'Cadastre um telefone/WhatsApp válido para este cliente.');
+      return;
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <div>
       <div className="details-header-bar no-print">
@@ -217,6 +267,16 @@ export default function DetalhesOsScreen({
         </div>
 
         <div className="details-actions">
+          {trackingUrl && (
+            <button
+              type="button"
+              className="btn btn-whatsapp btn-sm"
+              onClick={handleSendWhatsapp}
+            >
+              <MessageCircle size={15} />
+              <span>Enviar no WhatsApp</span>
+            </button>
+          )}
           {perms.can_edit_os && (
             <button
               type="button"
@@ -281,6 +341,55 @@ export default function DetalhesOsScreen({
           </div>
         </div>
       </div>
+
+      {/* Link de Acompanhamento para WhatsApp */}
+      {trackingUrl && (
+        <div className="card mb-2 no-print">
+          <div className="card-header">
+            <div className="card-title">
+              <MessageCircle size={17} color="#16a34a" />
+              <span>Link de Acompanhamento do Cliente (WhatsApp)</span>
+            </div>
+            <span className="text-muted" style={{ fontSize: 12 }}>
+              Página pública sem login • dados protegidos (LGPD)
+            </span>
+          </div>
+          <div className="card-body">
+            <div className="whatsapp-share-card">
+              <div className="whatsapp-share-url" title={trackingUrl}>
+                {trackingUrl}
+              </div>
+              <div className="details-actions">
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={handleCopyTrackingLink}
+                >
+                  <Copy size={14} />
+                  <span>Copiar Link</span>
+                </button>
+                <a
+                  href={trackingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm"
+                >
+                  <ExternalLink size={14} />
+                  <span>Abrir Prévia</span>
+                </a>
+                <button
+                  type="button"
+                  className="btn btn-whatsapp btn-sm"
+                  onClick={handleSendWhatsapp}
+                >
+                  <MessageCircle size={14} />
+                  <span>Enviar no WhatsApp</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {editing && editForm ? (
         <form onSubmit={handleSaveEdit} className="form-stack mb-2 no-print">

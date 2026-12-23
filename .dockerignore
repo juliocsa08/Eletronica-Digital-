@@ -1,0 +1,13 @@
+.git
+.vs
+.vscode
+node_modules
+dist
+backend-dotnet/bin
+backend-dotnet/obj
+backend-dotnet/.lgpd-key
+*.user
+*.suo
+*.log
+.env
+.env.*

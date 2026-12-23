@@ -14,6 +14,7 @@ import './styles/tables.css';
 import './styles/details.css';
 import './styles/financial.css';
 import './styles/settings.css';
+import './styles/tracking.css';
 import './styles/print.css';
 
 createRoot(document.getElementById('root')).render(

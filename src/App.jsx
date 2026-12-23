@@ -14,8 +14,18 @@ import DetalhesOsScreen from './screens/04-detalhes-os/DetalhesOsScreen';
 import ClientesScreen from './screens/05-clientes/ClientesScreen';
 import FinanceiroScreen from './screens/06-financeiro/FinanceiroScreen';
 import ConfiguracoesScreen from './screens/07-configuracoes/ConfiguracoesScreen';
+import AcompanhamentoOsScreen from './screens/08-acompanhamento/AcompanhamentoOsScreen';
+
+function getTrackingTokenFromUrl() {
+  if (typeof window === 'undefined') return '';
+  const match = window.location.pathname.match(/^\/acompanhar\/([a-f0-9]+)\/?$/i);
+  if (match) return match[1];
+  const qs = new URLSearchParams(window.location.search).get('acompanhar');
+  return qs ? qs.trim() : '';
+}
 
 export default function App() {
+  const trackingToken = getTrackingTokenFromUrl();
   const [user, setUser] = useState(null);
   const [authChecking, setAuthChecking] = useState(true);
   const [settings, setSettings] = useState(null);
@@ -36,7 +46,7 @@ export default function App() {
   }, []);
 
   const removeToast = useCallback((id) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
+    setToasts((prev) => prev.filter((t) => t.id !== id))
   }, []);
 
   const loadSettings = useCallback(async () => {
@@ -49,6 +59,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (trackingToken) {
+      setAuthChecking(false);
+      return;
+    }
     const token = getStoredToken();
     if (!token) {
       setAuthChecking(false);
@@ -66,7 +80,7 @@ export default function App() {
       .finally(() => {
         setAuthChecking(false);
       });
-  }, [loadSettings]);
+  }, [loadSettings, trackingToken]);
 
   const handleLoginSuccess = (token, loggedUser) => {
     setStoredToken(token);
@@ -98,6 +112,10 @@ export default function App() {
     setSearchStatusFilter(status || 'Todos');
     setActiveTab('procurar-os');
   };
+
+  if (trackingToken) {
+    return <AcompanhamentoOsScreen token={trackingToken} />;
+  }
 
   if (authChecking) {
     return (

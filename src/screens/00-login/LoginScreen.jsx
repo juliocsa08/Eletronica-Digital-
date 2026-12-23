@@ -35,11 +35,11 @@ export default function LoginScreen({ onLoginSuccess, notify }) {
       <div className="login-hero">
         <div className="login-hero-brand">
           <div className="login-hero-logo-frame">
-            <img src="/logo-service.jpg" alt="Eletrônica Digital" />
+            <img src="/logo-service.jpg" alt="Eletrônica Digit@l" />
           </div>
           <div>
             <div className="login-hero-brand-title">
-              Eletrônica <span>Digital</span>
+              Eletrônica <span>Digit@l</span>
             </div>
             <div className="login-hero-brand-sub">
               Assistência Técnica Especializada
@@ -85,7 +85,7 @@ export default function LoginScreen({ onLoginSuccess, notify }) {
               className="login-card-logo"
             />
             <div>
-              <div className="fw-700" style={{ fontSize: 16 }}>Eletrônica Digital</div>
+              <div className="fw-700" style={{ fontSize: 16 }}>Eletrônica Digit@l</div>
               <div className="text-muted" style={{ fontSize: 12 }}>
                 Sistema de Gestão de Ordens de Serviço
               </div>
@@ -151,14 +151,6 @@ export default function LoginScreen({ onLoginSuccess, notify }) {
               >
                 <strong>Técnico</strong>
                 <span>tecnico / tec123</span>
-              </button>
-              <button
-                type="button"
-                className="login-demo-btn"
-                onClick={() => fillDemo('atendente', 'atend123')}
-              >
-                <strong>Atendente</strong>
-                <span>atendente / atend123</span>
               </button>
             </div>
           </div>
